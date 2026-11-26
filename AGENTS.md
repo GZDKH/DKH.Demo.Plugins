@@ -7,9 +7,13 @@
 
 Before starting any task in this repository, read the shared DKH.AgentRules entrypoint:
 
-1. **[AGENTS.md](../../agents/DKH.AgentRules/AGENTS.md)** — shared Codex entrypoint and on-demand trigger index
+1. `agents/DKH.AgentRules/AGENTS.md` — shared Codex entrypoint.
+2. `agents/DKH.AgentRules/rules/codex/triggers.md` — select the rules and skills for the current task.
 
-Profiles, skills, build gates, contracts, releases, and docs rules are lazy-loaded from `agents/DKH.AgentRules`. Use `../../agents/DKH.AgentRules/rules/codex/triggers.md` to decide what else to open for the current task.
+Resolve these paths from the GZDKH workspace root. In a linked worktree, locate
+that workspace through the primary checkout reported by
+`git rev-parse --path-format=absolute --git-common-dir`. Load profiles and
+procedures only when the trigger index calls for them.
 
 ---
 
@@ -30,9 +34,3 @@ dotnet test DKH.Demo.Plugins.slnx -c Release     # all tests pass
 - The `plugins/` directory is gitignored
 - Host uses `Platform.CreateWeb(args)` entry point
 - All Platform config under `Platform:*` prefix in appsettings.json
-- Conventional Commits: `<type>(<scope>): <summary>`
-- Do NOT add `Co-Authored-By` or any author attribution to commits
-
-## Shared Agent Rules
-
-All mandatory rules (commits, security, gitlab-workflow, github-tasks, plan-execution, docs-after-impl, prod-debugging, prod-config, ralph-loop, contracts, platform-release, build-before-commit, no-duplication) are sourced from `agents/DKH.AgentRules` via the root monorepo `CLAUDE.md` import chain. No local copies are tracked in this repo.
