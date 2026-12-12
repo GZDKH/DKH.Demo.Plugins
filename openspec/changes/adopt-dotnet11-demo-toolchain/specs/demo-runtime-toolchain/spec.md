@@ -3,8 +3,8 @@
 ### Requirement: Stable .NET 11 demo toolchain
 
 The demo host, sample plugin and maintained tests SHALL target `net11.0` and use
-C# 15 with exact SDK 11.0.101. Required CI SHALL use the accepted immutable
-shared SDK profile matching the repository pin.
+C# 15 with exact SDK 11.0.101. Required CI SHALL inherit accepted immutable
+shared build and test templates and use an SDK image matching the repository pin.
 
 #### Scenario: Normal build
 

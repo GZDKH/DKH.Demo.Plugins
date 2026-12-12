@@ -1,12 +1,34 @@
 include:
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
+    ref: 'e46bbd3f3146f6dec8b7e94361af3b3e25510be3'
+    file:
+      - '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
+      - '/ci-cd/gitlab/dotnet.yml'
 
 stages:
   - validate
+  - build
+  - lint
 
 # GitLab does not create a pipeline containing only .pre/.post jobs.
 openspec:validate:
   stage: validate
+  rules:
+    - when: on_success
+
+.dotnet-build-plugin:
+  image: mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:6a14ece77c00a311b43289dd63ba7ae5aec70242374648fb9c32e629a1434f7d
+
+build-test:
+  stage: build
+  extends: .dotnet-test-plugin
+  tags: [docker]
+  rules:
+    - when: on_success
+
+dotnet-format:
+  stage: lint
+  extends: .dotnet-format-plugin
+  tags: [docker]
   rules:
     - when: on_success

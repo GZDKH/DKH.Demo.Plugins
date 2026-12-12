@@ -6,7 +6,7 @@
 
 ## 2. CI and integration
 
-- [ ] 2.1 Use the accepted immutable SDK 11 CI profile for required demo
-  build, tests and format jobs.
+- [x] 2.1 Pin the accepted shared templates and the matching SDK 11 image for
+  required demo build, tests and format jobs.
 - [ ] 2.2 Complete current-source qualification, review, required MR and
   main CI, and owned cleanup.
