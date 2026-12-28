@@ -20,3 +20,15 @@ EF and SDK assemblies and real SQLite persistence.
 
 - **WHEN** an operator runs a freshly built host, disables and re-enables the sample plugin, then restarts the host
 - **THEN** the plugin is discovered, enrichment follows its enabled state, and the migrated SQLite database retains the same seeded setting
+
+### Requirement: Compatible host dependencies
+
+The demo SHALL restore and run with the released Platform packages and with
+the proposed .NET 11 Platform update in isolation, with package warnings
+treated as errors. SQLite settings SHALL survive the provider upgrade.
+
+#### Scenario: Existing SQLite database
+
+- **WHEN** the operator starts the updated host on a database initialized by the previous demo
+- **THEN** the existing setting retains its identity and value across restart
+- **AND** disabling and enabling the plugin removes and restores its contributions

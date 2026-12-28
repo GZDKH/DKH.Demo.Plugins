@@ -10,3 +10,12 @@
   required demo build, tests and format jobs.
 - [ ] 2.2 Complete current-source qualification, review, required MR and
   main CI, and owned cleanup.
+
+## 3. Host dependencies for #9
+
+- [x] 3.1 Build, test and format against released packages. Verify existing and
+  fresh SQLite databases, lifecycle and host-owned assemblies.
+- [x] 3.2 Apply the proposed Platform update in isolation and repeat the build,
+  tests and real host checks. Verify shared CI jobs and SDK image parity.
+- [ ] 3.3 Confirm source qualification, independent review, MR and protected
+  main checks and owned cleanup in #9.

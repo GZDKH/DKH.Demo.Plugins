@@ -1,6 +1,6 @@
 include:
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: 'e46bbd3f3146f6dec8b7e94361af3b3e25510be3'
+    ref: '25f556b71ce1b80bf16c4740e932e94afbdbc653'
     file:
       - '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
       - '/ci-cd/gitlab/dotnet.yml'
@@ -15,9 +15,6 @@ openspec:validate:
   stage: validate
   rules:
     - when: on_success
-
-.dotnet-build-plugin:
-  image: mcr.microsoft.com/dotnet/sdk:11.0.101@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831
 
 build-test:
   stage: build
