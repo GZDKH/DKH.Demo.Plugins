@@ -17,5 +17,9 @@
   fresh SQLite databases, lifecycle and host-owned assemblies.
 - [x] 3.2 Apply the proposed Platform update in isolation and repeat the build,
   tests and real host checks. Verify shared CI jobs and SDK image parity.
-- [ ] 3.3 Confirm source qualification, independent review, MR and protected
+- [x] 3.3 Confirm source qualification, independent review, MR and protected
   main checks and owned cleanup in #9.
+- [x] 3.4 Require the shared evidence check and verify rejection of a missing
+  receipt without changing the existing build, test and format checks.
+- [ ] 3.5 Verify the evidence job and prior checks in the reviewed MR and on
+  protected main, then confirm cleanup under #9.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "delivery_owner": "gzdkh/demos/DKH.Demo.Plugins#9",
   "stage": "implementation",
-  "next_action": "Verify source review, qualification, MR and main CI, then owned cleanup in #9. Keep the earlier #173 delivery separate.",
+  "next_action": "Verify the pinned evidence job on the current source and on protected main. Record the checks and cleanup in #9.",
   "tasks": {
     "1.1": {
       "state": "verified",
@@ -54,8 +54,30 @@
       "reason": "Historical #173 delivery and cleanup are outside #9. The current source needs its own review and main pipeline."
     },
     "3.3": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "review",
+          "url": "https://gitlab.xnata.com/gzdkh/demos/DKH.Demo.Plugins/-/issues/9#note_175168"
+        },
+        {
+          "kind": "test",
+          "url": "https://gitlab.xnata.com/gzdkh/demos/DKH.Demo.Plugins/-/pipelines/66232"
+        }
+      ]
+    },
+    "3.4": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "url": "https://gitlab.xnata.com/gzdkh/demos/DKH.Demo.Plugins/-/issues/9#note_175196"
+        }
+      ]
+    },
+    "3.5": {
       "state": "pending",
-      "reason": "Confirm review, protected main and cleanup for this revision in #9."
+      "reason": "Confirm exact source review, MR and main jobs, then cleanup in #9."
     }
   }
 }
